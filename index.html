@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wall-e | The Womp Club</title>
+<link rel="stylesheet" href="club.css">
+<header><a href="#" class="brand"><svg viewBox="0 0 66 54" aria-hidden="true"><path d="M6 25L7 4Q8 1 23 13Q33 10 44 13L59 3L60 25C78 61-12 61 6 25Z" fill="#ff812e" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M14 43Q29 41 33 19Q37 41 52 43Q33 54 14 43" fill="white"/><path d="M21 26v4m24-4v4M3 33l10 2M2 40l11-1m40-4 10-2m-10 6 11 1M29 34h8l-4 4z" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Womp Club</a>
+<nav><a href="moose.html">Meet Moose ♡</a><a href="#aliases">Aliases</a><a href="#meme">Memes</a><button id="feed"><svg width="23" height="20" viewBox="0 0 24 20" fill="currentColor"><path d="M1 9h22q-2 10-7 10H8Q3 19 1 9M3 7q1-5 5-4 4-6 8 0 5-1 5 4"/></svg>Feed him</button></nav></header>
+<main><section class="hero"><div><div class="kicker">MEET THE LEGEND</div><h1>WALL-E</h1>
+<p class="intro">One very large orange cat. Four aliases. Absolutely no recollection of being fed ten minutes ago.</p>
+<div class="actions"><button id="womp">Womp him <span aria-hidden="true">✹</span></button><a class="pill" href="#aliases">Meet the aliases</a></div></div>
+<figure><i class="tape"></i><img id="portrait" src="40.jpg" alt="Wall-e resting his white muzzle on a cat blanket"><figcaption id="caption" aria-live="polite">literally wasting away.</figcaption>
+<span class="seal"><svg viewBox="0 0 100 100"><path fill="#ffda43" stroke="#211b17" stroke-width="2.2" stroke-linejoin="round" d="M50 2 60 13 74 8 77 23 92 26 87 40 98 50 87 60 92 74 77 77 74 92 60 87 50 98 40 87 26 92 23 77 8 74 13 60 2 50 13 40 8 26 23 23 26 8 40 13Z"/></svg>100%<br>LOAF</span>
+<svg class="rays" viewBox="0 0 90 85" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><path d="M10 42Q12 22 24 5M35 51 69 19M48 72Q66 63 86 65"/></svg></figure></section>
+<div class="strip" aria-hidden="true">Fat Frodo <b>✦</b> Womp <b>✦</b> Walter <b>✦</b> Fat Ass <b>✦</b> Fat Frodo <b>✦</b> Womp <b>✦</b> Walter <b>✦</b> Fat Ass</div>
+<section id="aliases"><h2>Known aliases</h2><div class="grid">
+<article><img src="43.jpg" alt="Wall-e overflowing his perch"><h3>Womp</h3><p>The sound he makes when he jumps off the couch. Also the sound the couch makes.</p></article>
+<article><img src="5.jpg" alt="Wall-e sitting upright with his white paws together"><h3>Walter</h3><p>His government name whenever someone finds teeth marks in the butter.</p></article>
+<article><img src="4.jpg" alt="Wall-e towering over a smaller orange cat"><h3>Fat Ass</h3><p>Shown here next to his little buddy <a href="moose.html"><u>Moose</u></a> for scale.</p></article>
+<article><img src="9.jpg" alt="Wall-e in a fuzzy black costume"><h3>Fat Frodo</h3><p>He would’ve made it to Mordor by now, but you said the word “treat” back in the Shire.</p></article>
+</div></section>
+<section id="meme"><h2>The Womp files</h2><div class="poster"><img id="photo" src="7.jpg" alt="Two orange cats sharing a bed"><strong id="line" aria-live="polite">Me and the guy she told me<br>to share dinner with</strong></div><button id="next">Another meme</button></section></main>
+<footer>© Womp Club. All snacks reserved.<a href="#">Back to top</a></footer><div id="notice" role="status" hidden></div>
+<script>
+const el=id=>document.getElementById(id), shots=[
+[40,'literally wasting away.','Wall-e lying on a blanket','Day 43 without food. It’s been 11 minutes.'],
+[43,'the bed shrank.','Wall-e spilling over his perch','If I fits, I sits. If I don’t, I still sits.'],
+[5,'did you say chicken?','Wall-e sitting at attention','When the fridge light hits my retinas at 3 AM'],
+[9,'off to second breakfast.','Wall-e in a black costume','One does not simply walk past the food bowl'],
+[4,'actual size.','Wall-e and Moose','I am the before AND the after'],
+[7,'we have never eaten.','Wall-e sharing a bed with Moose','Me and the guy she told me to share dinner with']]
+let w=0,m=5,n=0,t
+function change(id,i){const img=el(id);img.src=shots[i][0]+'.jpg';img.alt=shots[i][2]}
+el('womp').onclick=()=>{w=(w+1)%shots.length;change('portrait',w);el('caption').textContent=shots[w][1];if(!matchMedia('(prefers-reduced-motion: reduce)').matches)el('portrait').animate([{transform:'scale(1)'},{transform:'scale(1.08,.87)'},{transform:'scale(.94,1.06)'},{transform:'scale(1)'}],{duration:380})}
+el('next').onclick=()=>{m=(m+1)%shots.length;change('photo',m);el('line').textContent=shots[m][3]}
+el('feed').onclick=()=>{let note=el('notice');note.hidden=false;note.textContent=['He inhaled it.','He says that one didn’t count.','Walter would like to speak to the chef.','Second breakfast achieved.','He’s checking your other hand.'][n++%5]+'  ('+n+(n===1?' snack)':' snacks)');clearTimeout(t);t=setTimeout(()=>note.hidden=true,3500)}
+</script></html>

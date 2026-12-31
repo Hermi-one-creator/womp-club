@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moosey | The Womp Club</title>
+<link rel="stylesheet" href="club.css">
+<header><a href="index.html" class="brand"><svg viewBox="0 0 66 54" aria-hidden="true"><path d="M6 25L7 4Q8 1 23 13Q33 10 44 13L59 3L60 25C78 61-12 61 6 25Z" fill="#ff812e" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M14 43Q29 41 33 19Q37 41 52 43Q33 54 14 43" fill="white"/><path d="M21 26v4m24-4v4M3 33l10 2M2 40l11-1m40-4 10-2m-10 6 11 1M29 34h8l-4 4z" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Womp Club</a>
+<nav><a href="index.html">Wall-e</a><button id="love">Pet Moose ♡</button></nav></header>
+<style>
+body{background:#fff1f4}.hero{background:radial-gradient(#f1cdd4 1px,transparent 1.4px) 0 0/17px 17px}
+h1{font-size:min(13vw,174px)}.strip{background:var(--pink)}.seal{background:var(--yellow);border-radius:100%;border:3px solid;box-shadow:3px 4px;font-size:clamp(16px,2vw,28px)}.grid{grid-template-columns:repeat(3,1fr)}article img{aspect-ratio:1.25}#praise{font:bold 19px/1.5 'Chalkboard SE',Arial,sans-serif;max-width:425px;margin:0}
+@media(max-width:730px){h1{font-size:23vw}.grid{grid-template-columns:1fr}.seal{font-size:4.6vw}}
+</style>
+<main><section class="hero"><div><div class="kicker">THE GOOD CHILD</div><h1>MOOSE</h1>
+<p class="intro">Moosey is our all-orange baby Munchkin. He has tiny legs, a little pink nose, and the full support of this household.</p>
+<p id="praise" aria-live="polite">★★★★★ &nbsp; Absolutely wonderful.</p></div>
+<figure><i class="tape"></i><img src="6.jpg" alt="Little orange Moose stretching his paws out on a blue chair"><figcaption>the sweetest boy in the world</figcaption><span class="seal">11/10<br>GOOD BOY</span></figure></section>
+<div class="strip" aria-hidden="true">♡ Moosey ♡ Moosey ♡ Moosey ♡ Moosey ♡ Moosey ♡ Moosey ♡ Moosey ♡</div>
+<section><h2>Reasons we love him</h2><div class="grid">
+<article><img src="42.jpg" alt="Moose peeking out of a tiny box"><h3>Those paws</h3><p>Look at them hanging over the edge of that box. We’ll give you a minute.</p></article>
+<article><img src="8.jpg" alt="Moose gazing up from his basket"><h3>That little face</h3><p>Whatever he’s looking at, we hope he gets it. Twice.</p></article>
+<article><img src="7.jpg" alt="Moose snuggled up with Wall-e"><h3>That big heart</h3><p>He shares his bed with Wall-e, which means he gets about three inches of bed. An angel.</p></article></div></section></main>
+<footer>Moosey Fan Club ♡ <a href="index.html">Back to Wall-e</a></footer>
+<script>
+let n=0
+document.getElementById('love').onclick=()=>{
+document.getElementById('praise').textContent=['♡ Moosey leans into your hand.','♡ You found the spot behind his ear.','♡ Tiny motor running at full volume.','♡ He put a paw on your hand. You live here now.'][n++%4]
+document.getElementById('love').textContent='Pets ♡ '+n
+}
+</script></html>
