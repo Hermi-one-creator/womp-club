@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toss Treats | Womp Club</title>
+<link rel="stylesheet" href="club.css">
+<style>
+header{padding-block:14px}header a:last-child{font-weight:bold}main{width:min(1000px,96%);margin:auto;text-align:center;padding:24px 6px}
+h1{transform:none;font-size:clamp(52px,8vw,96px);margin:0 0 14px;letter-spacing:-.04em;-webkit-text-stroke:2px var(--ink)}
+p{margin:10px 0 18px}#room{display:block;width:100%;background:#ffe2ea;border:3px solid;border-radius:24px;box-shadow:4px 5px;max-height:55vh;aspect-ratio:960/445;margin:auto;width:min(100%,118.6vh)}
+svg text{font:28px Loaf;fill:var(--ink)}
+#msg{font:clamp(20px,3vw,28px)/1.1 Loaf;margin:19px auto 14px;min-height:1.1em}
+button{touch-action:manipulation;font:24px Loaf;padding:12px 30px;background:var(--orange)}
+button:disabled{transform:translateY(3px);box-shadow:1px 1px;cursor:default}
+#score{font-weight:bold;font-size:16px;margin:14px auto}
+#again{background:var(--yellow)}[hidden]{display:none}
+.walk .spin{animation:rotate 2.3s linear infinite;transform-origin:727px 218px}
+.walk .leg{animation:walk .23s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 10%}
+.walk .other{animation-direction:alternate-reverse}
+.walk .bob{animation:bob .23s ease-in-out infinite alternate}
+.tail{animation:swish 1s ease-in-out infinite alternate;transform-origin:660px 290px}
+@keyframes rotate{to{transform:rotate(360deg)}}
+@keyframes walk{from{transform:rotate(-25deg)}to{transform:rotate(26deg) translateY(-5px)}}
+@keyframes bob{to{transform:translateY(-5px)}}
+@keyframes swish{to{transform:rotate(-12deg)}}
+@media(max-width:600px){header{gap:8px}header a:last-child{font-size:15px}main{padding-top:32px}p{font-size:16px}#msg{min-height:2.25em;margin-top:28px}svg text{font-size:36px}#room{border-radius:15px}}
+@media(prefers-reduced-motion:reduce){.walk .spin,.walk .leg,.walk .bob,.tail{animation:none}}
+</style>
+<header><a class="brand" href="index.html">Womp Club</a><a href="race.html">Snack Derby</a></header>
+<main><h1>Toss Treats</h1>
+<p>One toss. One treat each. Two very different fitness plans.</p>
+<svg id="room" viewBox="0 0 960 445" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Womp sits beside Moosey on his exercise wheel.">
+<defs>
+<pattern id="paper" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="4" cy="5" r="2" fill="#dc889b" opacity=".35"/></pattern>
+<path id="w" d="M23 179L65 130 60 69Q58 48 105 79L188 73Q228 14 236 55L242 108Q320 192 265 240L211 257 99 243Z"/>
+<path id="m" d="M194 116L245 126Q270 105 302 110L344 72Q356 66 352 142Q408 221 350 262Q289 307 215 260L188 211 205 171Z"/>
+<clipPath id="wf"><use href="#w"/></clipPath><clipPath id="mf"><use href="#m"/></clipPath>
+<g id="fish" stroke="#211b17" stroke-width="4" stroke-linejoin="round" fill="#ffbb36"><path d="M-13 0Q7-26 27 0Q7 26-13 0L-27 12V-12Z"/><circle cx="14" cy="-2" r="1.8"/></g>
+<g id="paw" stroke="#211b17" stroke-width="4" fill="#fff5de"><ellipse rx="26" ry="15"/><path d="M-8 13v-8m15 8v-8" stroke-linecap="round"/></g>
+<g id="foot" stroke="#211b17" stroke-width="4"><path d="M-13 0v38q0 10 13 10h15q17-5 0-17l-3-31" fill="inherit"/></g>
+</defs>
+<path fill="#ffe2ea" d="M0 0H960V445H0Z"/><path fill="url(#paper)" d="M0 0H960V360H0Z"/>
+<path d="M0 349H960V445H0Z" fill="#ffe2ae" stroke="#211b17" stroke-width="4"/>
+<path d="M0 340H960V356H0Z" fill="#fff9e9" stroke="#211b17" stroke-width="4"/>
+<g fill="#b98654" opacity=".38"><ellipse id="shade" cx="238" cy="395" rx="120" ry="17"/><ellipse cx="727" cy="400" rx="190" ry="15"/></g>
+<g fill="#ffda43" stroke="#211b17" stroke-width="3"><path d="M76 94l8 23 19 7-19 8-8 24-8-24-20-8 20-7Z"/><path d="M438 55l6 19 18 6-18 7-6 19-7-19-17-7 17-6Z"/></g>
+<text x="238" y="44" text-anchor="middle">Womp</text>
+<g id="wheel">
+<g stroke="#211b17" stroke-width="6">
+<path fill="#9975da" d="M584 393l65-90h155l66 90v9H584Z"/>
+<circle cx="727" cy="218" r="171" fill="#baabff"/>
+<circle cx="727" cy="218" r="147" fill="#fff8e7"/>
+<circle class="spin" cx="727" cy="218" r="159" fill="none" stroke="#66489d" stroke-width="13" stroke-dasharray="7 24.22"/>
+</g>
+<text x="727" y="134" text-anchor="middle">Moosey</text>
+<g stroke="#211b17" stroke-width="5" stroke-linecap="round" fill="none" class="tail"><path d="M675 294Q625 283 626 239T655 208" stroke-width="27"/><path d="M675 294Q625 283 626 239T655 208" stroke="#ffab4e" stroke-width="18"/></g>
+<g fill="#cc682a"><g transform="translate(698 307)"><use class="leg other" href="#foot"/></g><g transform="translate(766 302)"><use class="leg" href="#foot"/></g></g>
+<g class="bob">
+<ellipse cx="720" cy="285" rx="78" ry="45" fill="#ffab4e" stroke="#211b17" stroke-width="5"/>
+<path d="M673 253l18 26-1-34 18 23 4-25 14 22 5-22" fill="#ce682d"/>
+<g transform="translate(626 138) scale(.54)"><use href="#m" stroke="#211b17" stroke-width="21"/><use href="#m" stroke="#fff9ec" stroke-width="10"/><image href="6.jpg" width="675" height="450" clip-path="url(#mf)"/></g></g>
+<g fill="#ffab4e"><g transform="translate(676 303)"><use class="leg" href="#foot"/></g><g transform="translate(746 310)"><use class="leg other" href="#foot"/></g></g>
+</g>
+<g id="cat">
+<g id="tail" fill="none" stroke-linecap="round"><path d="M-32 39Q-130 76-125 1Q-120-43-146-33" stroke="#211b17" stroke-width="36"/><path d="M-32 39Q-130 76-125 1Q-120-43-146-33" stroke="#f7953d" stroke-width="26"/></g>
+<g id="body"><ellipse rx="100" ry="100" fill="#fa913c" stroke="#211b17" stroke-width="5" vector-effect="non-scaling-stroke"/>
+<path d="M-94-28l32 11-35 5m194 0-35-5 32-11M-98 3l32 9-29 6m190 0-29-6 32-9" fill="#c35d24"/>
+<ellipse cy="20" rx="70" ry="72" fill="#fff3d9"/><path d="M-9 55q9 7 18 0" fill="none" stroke="#b78255" stroke-width="3" stroke-linecap="round"/></g>
+<g id="feet"><use href="#paw" x="-47"/><use href="#paw" x="47"/></g>
+<g id="arms"><use href="#paw" x="-52"/><use href="#paw" x="52"/></g>
+<g id="head"><g transform="translate(-109 -105) scale(.7)"><use href="#w" stroke="#211b17" stroke-width="17"/><use href="#w" stroke="white" stroke-width="8"/><image href="7.jpg" width="675" height="450" clip-path="url(#wf)"/></g></g>
+</g>
+<g id="snacks" visibility="hidden"><use href="#fish" id="left"/><use href="#fish" id="right"/></g>
+</svg>
+<div role="status" id="msg">Womp swears he hasn’t eaten today.</div>
+<button id="give">Toss treats</button><button id="again" hidden>Play again</button>
+<div id="score">0 treats each</div>
+</main>
+<script>
+const $=id=>document.getElementById(id), move=(id,v)=>$(id).setAttribute('transform',v)
+const lines=['Womp swears he hasn’t eaten today.','Moosey starts his walk. Womp starts expanding.','That was just the appetizer.','Womp has misplaced his waist.','Moosey is still the same size. Curious.','The floorboards have filed a complaint.','Womp is now visible from space.','One more and gravity wins.','WOMP! He’s fallen over and can’t get up.']
+let count=0,busy=false,mouth
+function draw(n,a=0){
+ const rx=81+n*10.7,ry=76+n*6.6,cy=385-Math.hypot(rx*Math.sin(a*Math.PI/180),ry*Math.cos(a*Math.PI/180))
+ move('cat','translate(238 '+cy+') rotate('+a+')')
+ move('body','scale('+rx/100+' '+ry/100+')')
+ move('head','translate(0 '+(-ry+7)+')')
+ move('tail','translate('+(-n*8+a*.52)+' '+(ry-76)+') rotate('+(-a*.69)+' -32 39)')
+ move('feet','translate(0 '+ry+')')
+ move('arms','translate(0 '+(-ry*.25+16-n*2)+') rotate('+(a?12*Math.sin(a/10):0)+')')
+ $('shade').setAttribute('rx',rx+24)
+ mouth=cy-ry+47
+}
+function animate(ms,frame){
+ return new Promise(done=>{
+ const start=performance.now()
+ function step(now){const t=Math.min(1,Math.max(0,(now-start)/ms));frame(t);if(t<1)requestAnimationFrame(step);else done()}
+ requestAnimationFrame(step)
+ })
+}
+function start(){
+ count=0;busy=false;draw(0);$('wheel').classList.remove('walk')
+ $('msg').textContent=lines[0];$('score').textContent='0 treats each'
+ $('again').hidden=true;$('give').hidden=false;$('give').disabled=false
+ $('room').setAttribute('aria-label','Womp sits beside Moosey on his exercise wheel.')
+}
+$('give').onclick=async()=>{
+ if(busy||count>=8)return
+ busy=true;$('give').disabled=true
+ const quiet=matchMedia('(prefers-reduced-motion: reduce)').matches
+ $('snacks').setAttribute('visibility','visible')
+ await animate(quiet?100:570,t=>{
+ for(const [id,x,y] of [['left',248,mouth],['right',791,264]]){
+ move(id,'translate('+(480+(x-480)*t)+' '+(414+(y-414)*t-570*t*(1-t))+') rotate('+(t*360)+') scale('+(1-Math.pow(t,9))+')')
+ }
+ })
+ $('snacks').setAttribute('visibility','hidden');$('wheel').classList.add('walk')
+ count++;$('score').textContent=count+' treat'+(count===1?'':'s')+' each'
+ await animate(quiet?1:310,t=>draw(count-1+1-Math.pow(1-t,3)))
+ if(count===8){
+ await animate(quiet?1:1100,t=>draw(count,t<.7?94*Math.pow(t/.7,2):94-13*Math.sin((t-.7)*Math.PI/.3)))
+ $('give').hidden=true;$('again').hidden=false;$('again').focus({preventScroll:true})
+ }
+ $('msg').textContent=lines[count]
+ $('room').setAttribute('aria-label',(count===8?'Womp lies on his side, unable to get up.':'Womp grows rounder.')+' Moosey walks on the wheel, still the same size.')
+ busy=false;$('give').disabled=false
+}
+$('again').onclick=()=>{start();$('give').focus({preventScroll:true})}
+start()
+</script></html>
