@@ -2,15 +2,69 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wall-e | The Womp Club</title>
 <link rel="stylesheet" href="club.css">
+<style>
+#shirt{background:#b9ddff;display:grid;grid-template-columns:48% 46%;align-items:center;gap:6%;border-bottom:3px solid}
+#shirt figure{transform:rotate(-3deg)}
+#shirt img{aspect-ratio:1.36;object-position:50% 40%}
+#poll{text-align:center}
+#poll h2{font-size:clamp(40px,4.7vw,66px);margin:8px auto 22px;text-wrap:balance}
+#verdict{display:block;font:clamp(21px,2vw,29px) Loaf;color:var(--ink)}
+#fit{width:100%;height:44px;appearance:none;cursor:pointer;margin:4px 0 0;background:linear-gradient(90deg,#bcabff,#ffaace,#ffdb43) center/100% 14px no-repeat;border-radius:18px;display:block}
+#fit::-webkit-slider-thumb{appearance:none;background:var(--orange);border:3px solid var(--ink);box-shadow:2px 3px var(--ink);width:32px;height:32px;border-radius:50%}
+#fit::-moz-range-thumb{background:var(--orange);border:3px solid var(--ink);box-shadow:2px 3px var(--ink);width:28px;height:28px;border-radius:50%}
+.ends{display:flex;justify-content:space-between;font:bold 16px/1.2 Arial;margin-bottom:20px}
+.ends span{max-width:46%;text-align:left}.ends span+span{text-align:right}
+#cast:disabled{background:#ace3b1;cursor:default;transform:none}
+#receipt{margin-top:16px;font-size:16px;min-height:3em}
+@media(max-width:730px){section#shirt{display:flex;flex-direction:column;gap:36px;padding-block:50px 26px}#poll{width:100%}.ends{font-size:14px}}
+</style>
 <header><a href="#" class="brand"><svg viewBox="0 0 66 54" aria-hidden="true"><path d="M6 25L7 4Q8 1 23 13Q33 10 44 13L59 3L60 25C78 61-12 61 6 25Z" fill="#ff812e" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M14 43Q29 41 33 19Q37 41 52 43Q33 54 14 43" fill="white"/><path d="M21 26v4m24-4v4M3 33l10 2M2 40l11-1m40-4 10-2m-10 6 11 1M29 34h8l-4 4z" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Womp Club</a>
 <nav><a href="moose.html">Meet Moose ♡</a><a href="#aliases">Aliases</a><a href="#meme">Memes</a><button id="feed"><svg width="23" height="20" viewBox="0 0 24 20" fill="currentColor"><path d="M1 9h22q-2 10-7 10H8Q3 19 1 9M3 7q1-5 5-4 4-6 8 0 5-1 5 4"/></svg>Feed him</button></nav></header>
 <main><a class="racebar" href="race.html">🏁  Race Womp &amp; Moosey  •  Play now</a><section class="hero"><div><div class="kicker">MEET THE LEGEND</div><h1>WALL-E</h1>
 <p class="intro">One very large orange cat. Four aliases. Absolutely no recollection of being fed ten minutes ago.</p>
-<div class="actions"><button id="womp">Womp him <span aria-hidden="true">✹</span></button><a class="pill" href="#aliases">Meet the aliases</a></div></div>
+<div class="actions"><button id="womp">Womp him <span aria-hidden="true">✹</span></button><a class="pill" href="#shirt">Vote on his shirt</a></div></div>
 <figure><i class="tape"></i><img id="portrait" src="40.jpg" alt="Wall-e resting his white muzzle on a cat blanket"><figcaption id="caption" aria-live="polite">literally wasting away.</figcaption>
 <span class="seal"><svg viewBox="0 0 100 100"><path fill="#ffda43" stroke="#211b17" stroke-width="2.2" stroke-linejoin="round" d="M50 2 60 13 74 8 77 23 92 26 87 40 98 50 87 60 92 74 77 77 74 92 60 87 50 98 40 87 26 92 23 77 8 74 13 60 2 50 13 40 8 26 23 23 26 8 40 13Z"/></svg>100%<br>LOAF</span>
 <svg class="rays" viewBox="0 0 90 85" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><path d="M10 42Q12 22 24 5M35 51 69 19M48 72Q66 63 86 65"/></svg></figure></section>
 <div class="strip" aria-hidden="true">Fat Frodo <b>✦</b> Womp <b>✦</b> Walter <b>✦</b> Fat Ass <b>✦</b> Fat Frodo <b>✦</b> Womp <b>✦</b> Walter <b>✦</b> Fat Ass</div>
+<section id="shirt" aria-labelledby="question">
+<figure><i class="tape"></i><img src="shirt.jpg" alt="Wall-e in a bright blue shirt with his belly peeking out below the hem"><figcaption>“It shrank in the wash.”</figcaption></figure>
+<form id="poll">
+<div class="kicker">WALTER’S FIT CHECK</div>
+<h2 id="question">Does this shirt make me look fat?</h2>
+<output for="fit" id="verdict"></output>
+<input type="range" min="0" max="4" value="2" id="fit" aria-labelledby="question">
+<div class="ends"><span>Looking like a whale</span><span>Needs a tummy tuck</span></div>
+<button id="cast">Cast my vote</button>
+<div id="receipt" role="status"></div>
+</form></section>
+<script>
+(()=>{
+const slider=document.querySelector('#fit'),result=document.querySelector('#verdict'),receipt=document.querySelector('#receipt'),button=document.querySelector('#cast')
+const answers=['Looking like a whale','Built like a beluga','The shirt is doing its best','One snack from a crop top','Needs a tummy tuck']
+const replies=['Walter has requested a larger aquarium.','Walter replies in whale song.','The seams thank you for your support.','Walter would like that snack now.','Walter has opted for a longer shirt.']
+const key='womp-shirt-v1'
+let saved=null,persistent=true
+try{saved=localStorage.getItem(key)}catch{persistent=false}
+if(answers[saved])slider.value=saved
+function show(){
+ const i=slider.value,chosen=i===saved
+ result.textContent=answers[i]
+ slider.setAttribute('aria-valuetext',answers[i])
+ button.disabled=chosen
+ button.textContent=chosen?'Vote cast ✓':saved===null?'Cast my vote':'Update my vote'
+ receipt.textContent=chosen?replies[i]+(persistent?' Vote saved in this browser.':' Vote lasts until reload.'):'Slide to choose your verdict.'
+}
+slider.oninput=show
+document.querySelector('#poll').onsubmit=e=>{
+ e.preventDefault()
+ saved=slider.value
+ try{localStorage.setItem(key,saved);persistent=true}catch{persistent=false}
+ show()
+}
+show()
+})()
+</script>
 <section id="aliases"><h2>Known aliases</h2><div class="grid">
 <article><img src="43.jpg" alt="Wall-e overflowing his perch"><h3>Womp</h3><p>The sound he makes when he jumps off the couch. Also the sound the couch makes.</p></article>
 <article><img src="5.jpg" alt="Wall-e sitting upright with his white paws together"><h3>Walter</h3><p>His government name whenever someone finds teeth marks in the butter.</p></article>
